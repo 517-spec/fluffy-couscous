@@ -1,4 +1,4 @@
-import TrashIcon from "../images/icon-delete.svg";
+import TrashIcon from "/images/icon-delete.svg";
 import { useCart } from "../context/CartContext";
 
 export const CartPreview = () => {
@@ -15,7 +15,7 @@ export const CartPreview = () => {
   );
 
   return (
-    <div className="absolute right-0 top-20 md:top-25 w-[93vw] min-h-[10vw] md:w-80  mx-auto left-0 md:left-auto md:right-23 bg-white rounded-lg shadow-lg  z-50">
+    <div className="absolute right-0 top-20 h-auto md:top-25 w-[93vw] min-h-[10vw] md:w-80  mx-auto left-0 md:left-auto md:right-23 bg-white rounded-lg shadow-lg  z-50">
       <h2 className="font-bold b p pl-6">Cart</h2>
       <div className="p-6">
         {cartItems.length === 0 ? (

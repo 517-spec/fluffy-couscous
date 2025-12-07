@@ -1,9 +1,9 @@
 import { useState } from "react";
-import LogoIcon from "../images/logo.svg";
-import MenuIcon from "../images/icon-menu.svg";
+import LogoIcon from "/images/logo.svg";
+import MenuIcon from "/images/icon-menu.svg";
 useState;
-import AvatarIcon from "../images/image-avatar.png";
-import CloseIcon from "../images/icon-close.svg";
+import AvatarIcon from "/images/image-avatar.png";
+import CloseIcon from "/images/icon-close.svg";
 import { CartPreview } from "../components/CartPreview";
 import { useCart } from "../context/CartContext";
 
@@ -18,35 +18,22 @@ export const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
 
-  // 🟧 from CartContext
   const { cartItems, totalQuantity } = useCart();
 
   return (
     <div className="bg-white wrapper ">
       <div className="a header flex items-center justify-between ">
         <div className="flex items-center justify-between md:space-x-8 space-x-5.5">
-          {/* LEFT: Mobile Button + Logo + Menu */}
+          {/* Mobile Menu Button */}
           <button className="md:hidden" onClick={() => setIsMenuOpen(true)}>
             <img
               src={MenuIcon}
               alt="Menu icon"
-              className="w-[4vw] h-[4vw] md:hidden"
+              className="w-[4vw] h-[4vw] cursor-pointer"
             />
           </button>
 
-          {/* Mobile Menu Button */}
-          <div className="flex justify-between items-center -ml-7">
-            <button
-              onClick={() => setIsMenuOpen(!setIsMenuOpen)}
-              className="md:hidden"
-              aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}
-            >
-              {/* // {isMenuOpen ? <CloseIcon /> : <MenuIcon />} */}
-            </button>
-          </div>
-
           {/* Logo */}
-
           <img src={LogoIcon} alt="Logo icon" className="object-fill" />
 
           {/* Desktop Menu */}
@@ -78,12 +65,11 @@ export const Navbar = () => {
               />
             </svg>
             {totalQuantity > 0 && (
-              <span className="absolute -top-1.5 -right-2 bg-orange-500 text-white c font-bold rounded-full w-5 h-3 flex items-center justify-center">
+              <span className="absolute -top-1.5 -right-2 bg-orange-400 text-white c font-bold rounded-full w-5 h-3 flex items-center justify-center">
                 {totalQuantity}
               </span>
             )}
           </button>
-          {/* ✅ Cart Preview dropdown */}
           {isCartOpen && <CartPreview />}
           <button>
             <img
@@ -97,30 +83,40 @@ export const Navbar = () => {
 
       {/* Mobile Slide-Out Menu */}
       {isMenuOpen && (
-        <div
-          className="fixed top-0 left-0 h-full w-70 md:hidden bg-white  space-y-1 p-9 flex items-center justify-start"
-          onClick={() => setIsMenuOpen(false)}
-        >
-          {/* {Close Button} */}
-          <button className="" onClick={() => setIsMenuOpen(false)}>
-            <img
-              src={CloseIcon}
-              alt="Close icon"
-              className="w-4 h-4 md:hidden fixed top-5 left-6"
-            />
-          </button>
+        <>
+          {/* Backdrop overlay */}
+          <div
+            className="fixed inset-0 bg-black/75 z-30 md:hidden"
+            onClick={() => setIsMenuOpen(false)}
+          />
 
-          {/* {Menu Items} */}
-          <ul className="flex flex-col space-y-5 px-4 py-20 fixed top-2 left-2">
-            {navItems.map((item) => (
-              <li key={item.name}>
-                <a href={item.href} className="text-xl text-black font-bold p">
-                  {item.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+          {/* Sidebar menu */}
+          <div className="fixed top-0 left-0 h-full w-80 md:hidden bg-white z-40">
+            {/* Close Button */}
+            <button
+              onClick={() => setIsMenuOpen(false)}
+              className="absolute top-6 left-6 z-50 cursor-pointer"
+              aria-label="Close Menu"
+            >
+              <img src={CloseIcon} alt="Close icon" className="w-4 h-4" />
+            </button>
+
+            {/* Menu Items */}
+            <ul className="flex flex-col space-y-8 mt-5 px-6 py-20">
+              {navItems.map((item) => (
+                <li key={item.name}>
+                  <a
+                    href={item.href}
+                    onClick={() => setIsMenuOpen(false)}
+                    className="text-xl text-black font-bold p"
+                  >
+                    {item.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </>
       )}
     </div>
   );

@@ -6,14 +6,13 @@ import { HeroSection } from "./components/HeroSection";
 
 function App() {
   return (
-    <>
+    <div className="bg-background text-foreground overflow-x-hidden">
       <Navbar />
-      <HeroSection />
       <Routes>
         <Route index element={<Home />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-    </>
+    </div>
   );
 }
 

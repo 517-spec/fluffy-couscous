@@ -1,2 +1,2 @@
-const Women = () => <div>Home Page</div>;
+const Women = () => <div>Women Page</div>;
 export default Women;

@@ -1,2 +1,2 @@
-const Collection = () => <div>Home Page</div>;
+const Collection = () => <div>Collections Page</div>;
 export default Collection;
